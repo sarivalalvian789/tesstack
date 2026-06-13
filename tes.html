@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengecekan Dua Stack</title>
+</head>
+<body>
+    <h2>Cek Kesamaan Dua Stack</h2>
+    
+        <label for="stack1">Elemen 1:</label>
+        <input type="text" id="stack1" placeholder="Contoh: 10, 20, 30">
+        <small>Pisahkan angka dengan koma (elemen terakhir berada di posisi paling atas)</small>
+    
+    <div>
+        <label for="stack2">Elemen 2:</label>
+        <input type="text" id="stack2" placeholder="Contoh: 10, 20, 30">
+        <small>Pisahkan angka dengan koma (elemen terakhir berada di posisi paling atas)</small>
+    </div>
+
+    <button onclick="prosesCekStack()">Periksa</button>
+
+    <div id="hasil" class="result" style="display: none;"></div>
+</div>
+
+<script>
+function prosesCekStack() {
+    let input1 = document.getElementById('stack1').value.trim();
+    let input2 = document.getElementById('stack2').value.trim();
+
+    let s1 = input1 ? input1.split(',').map(item => item.trim()) : [];
+    let s2 = input2 ? input2.split(',').map(item => item.trim()) : [];
+    let hasilDiv = document.getElementById('hasil');
+    let apakahSama = cekStackSama(s1, s2);
+
+    hasilDiv.style.display = "block";
+    if (apakahSama) {
+        hasilDiv.className = "result sama";
+        hasilDiv.innerText = "Kedua Stack SAMA (Identik)";
+    } else {
+        hasilDiv.className = "result beda";
+        hasilDiv.innerText = "Kedua Stack BERBEDA";
+    }
+}
+
+function cekStackSama(stackA, stackB) {
+    if (stackA.length !== stackB.length) {
+        return false;
+    }
+
+    let s1 = [...stackA];
+    let s2 = [...stackB];
+    let temp1 = [];
+    let temp2 = [];
+    let sama = true;
+
+    while (s1.length > 0) {
+        let val1 = s1.pop();
+        let val2 = s2.pop();
+        temp1.push(val1);
+        temp2.push(val2);
+        if (val1 !== val2) {
+            sama = false;break; 
+        }
+    }
+    while (temp1.length > 0) {
+        s1.push(temp1.pop());
+    }
+    while (temp2.length > 0) {
+        s2.push(temp2.pop());
+    }
+    return sama;
+}
+</script>
+</body>
+</html>
